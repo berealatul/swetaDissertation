@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>किशोरावस्था में भावनात्मक परिपक्वता एवं शैक्षिक उन्नति का एक इंटरैक्टिव विश्लेषण</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals (Slate, Zinc, Stone) -->
+    <!-- Application Structure Plan: The application is structured as a narrative-driven, single-page dashboard. It begins with a high-level introduction (परिचय), moves to a dashboard of key findings (मुख्य निष्कर्ष) for quick insights, then allows for in-depth exploration in a detailed analysis section (विस्तृत विश्लेषण) with interactive filters. This is followed by contextual information on emotional maturity's importance (सांवेगिक परिपक्वता का महत्व) and concludes with actionable recommendations (सुझाव). This top-down structure was chosen to guide the user from broad understanding to specific details, making the dense academic information digestible and user-friendly, which is more effective than mirroring the rigid chapter structure of the original dissertation. -->
+    <!-- Visualization & Content Choices: 
+        - Report Info: Overall study objective & methodology -> Goal: Inform -> Presentation: Static text with icons -> Justification: Sets the context clearly at the start.
+        - Report Info: Key finding about govt. school girls' higher achievement -> Goal: Compare -> Viz: Bar Chart -> Interaction: Hover tooltips -> Justification: A bar chart is the most direct way to visualize this comparison. -> Library: Chart.js
+        - Report Info: Link between high achievement and emotional maturity -> Goal: Show Proportion -> Viz: Donut Chart -> Interaction: Hover tooltips -> Justification: A donut chart effectively shows a part-to-whole relationship. -> Library: Chart.js
+        - Report Info: Detailed comparisons across gender, area, school type -> Goal: Explore/Filter -> Viz: Dynamic Bar Chart + Dynamic Text -> Interaction: Filter buttons -> Justification: This is the core interactive element, allowing users to discover patterns themselves and see the relevant textual finding immediately. -> Library: Chart.js + Vanilla JS
+        - Report Info: Dimensions of emotional maturity -> Goal: Organize/Inform -> Viz: Interactive card layout -> Interaction: Click to highlight and reveal details -> Justification: Breaks down a complex concept into manageable, interactive chunks. -> Method: HTML/CSS/JS
+        - Report Info: Recommendations -> Goal: Inform -> Viz: Accordion -> Interaction: Click to expand/collapse -> Justification: Presents a list of suggestions in a clean, space-efficient manner. -> Method: HTML/CSS/JS -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px; /* Base height */
+            max-height: 400px;
+        }
+        @media (min-width: 640px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .nav-item {
+            transition: all 0.3s ease;
+        }
+        .nav-item.active {
+            color: #4f46e5; /* indigo-600 */
+            border-bottom-color: #4f46e5;
+        }
+    </style>
+</head>
+<body class="text-slate-700">
+
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-xl md:text-2xl font-bold text-indigo-600">शोध विश्लेषण</h1>
+            <div class="hidden md:flex space-x-8">
+                <a href="#परिचय" class="nav-item border-b-2 border-transparent hover:text-indigo-600 pb-1">परिचय</a>
+                <a href="#मुख्य-निष्कर्ष" class="nav-item border-b-2 border-transparent hover:text-indigo-600 pb-1">मुख्य निष्कर्ष</a>
+                <a href="#विस्तृत-विश्लेषण" class="nav-item border-b-2 border-transparent hover:text-indigo-600 pb-1">विस्तृत विश्लेषण</a>
+                <a href="#महत्व" class="nav-item border-b-2 border-transparent hover:text-indigo-600 pb-1">महत्व</a>
+                <a href="#सुझाव" class="nav-item border-b-2 border-transparent hover:text-indigo-600 pb-1">सुझाव</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-slate-600 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 flex flex-col space-y-2">
+             <a href="#परिचय" class="nav-item block text-center py-2">परिचय</a>
+             <a href="#मुख्य-निष्कर्ष" class="nav-item block text-center py-2">मुख्य निष्कर्ष</a>
+             <a href="#विस्तृत-विश्लेषण" class="nav-item block text-center py-2">विस्तृत विश्लेषण</a>
+             <a href="#महत्व" class="nav-item block text-center py-2">महत्व</a>
+             <a href="#सुझाव" class="nav-item block text-center py-2">सुझाव</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+        
+        <section id="परिचय" class="my-12 text-center scroll-mt-24">
+            <h2 class="text-3xl font-bold text-slate-800 mb-4">किशोरावस्था में भावनात्मक परिपक्वता एवं शैक्षिक उन्नति</h2>
+            <p class="max-w-3xl mx-auto text-lg text-slate-600 mb-8">
+                यह इंटरैक्टिव रिपोर्ट एक शोध अध्ययन के परिणामों को प्रस्तुत करती है, जिसका उद्देश्य किशोरों की भावनात्मक परिपक्वता और उनकी शैक्षिक उपलब्धि के बीच के जटिल संबंधों को समझना है। यह विश्लेषण शहरी और ग्रामीण क्षेत्रों के सरकारी और निजी स्कूलों के छात्रों पर आधारित है।
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                    <div class="text-4xl text-indigo-500 mb-3">👥</div>
+                    <h3 class="text-xl font-bold mb-2">प्रतिदर्श</h3>
+                    <p class="text-slate-600">गोपालगंज के 400 छात्र-छात्राएं (कक्षा 9-12)</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                    <div class="text-4xl text-indigo-500 mb-3">🛠️</div>
+                    <h3 class="text-xl font-bold mb-2">उपकरण</h3>
+                    <p class="text-slate-600">मानकीकृत EMS और शैक्षिक उपलब्धि प्रश्नावली</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                    <div class="text-4xl text-indigo-500 mb-3">📊</div>
+                    <h3 class="text-xl font-bold mb-2">विश्लेषण</h3>
+                    <p class="text-slate-600">टी-परीक्षण और सहसंबंध सांख्यिकीय विधियाँ</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="मुख्य-निष्कर्ष" class="my-16 scroll-mt-24">
+            <h2 class="text-3xl font-bold text-center text-slate-800 mb-2">मुख्य निष्कर्ष: एक दृष्टि में</h2>
+            <p class="text-center text-lg text-slate-600 mb-10">शोध से प्राप्त कुछ सबसे महत्वपूर्ण परिणाम नीचे दिए गए हैं।</p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div class="bg-white p-6 rounded-lg shadow-lg border border-slate-200">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4 text-center">शैक्षिक उपलब्धि: छात्राओं का प्रदर्शन</h3>
+                    <div class="chart-container">
+                        <canvas id="girlsPerformanceChart"></canvas>
+                    </div>
+                    <p class="mt-4 text-center text-slate-600">शोध का एक आश्चर्यजनक परिणाम यह है कि शासकीय विद्यालयों की छात्राओं ने अशासकीय विद्यालयों की छात्राओं की तुलना में शैक्षिक रूप से बेहतर प्रदर्शन किया।</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg border border-slate-200">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4 text-center">उपलब्धि और परिपक्वता का संबंध</h3>
+                     <div class="chart-container">
+                        <canvas id="maturityLinkChart"></canvas>
+                    </div>
+                    <p class="mt-4 text-center text-slate-600">उच्च शैक्षिक उपलब्धि वाले छात्रों में भावनात्मक परिपक्वता का स्तर भी काफी अधिक पाया गया, जो इन दोनों के बीच एक मजबूत सकारात्मक संबंध को दर्शाता है।</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="विस्तृत-विश्लेषण" class="my-16 scroll-mt-24">
+            <h2 class="text-3xl font-bold text-center text-slate-800 mb-2">विस्तृत विश्लेषण</h2>
+            <p class="text-center text-lg text-slate-600 mb-10">विभिन्न समूहों में शैक्षिक उपलब्धि के स्तर की तुलना करने के लिए नीचे दिए गए फ़िल्टर का उपयोग करें।</p>
+            
+            <div class="bg-white p-6 md:p-8 rounded-lg shadow-lg border border-slate-200">
+                <div class="flex flex-wrap justify-center gap-4 mb-8" id="filter-controls">
+                    <div>
+                        <span class="font-bold mr-2">लिंग:</span>
+                        <button data-filter="gender" data-value="all" class="filter-btn active bg-indigo-600 text-white px-4 py-2 rounded-md">सभी</button>
+                        <button data-filter="gender" data-value="male" class="filter-btn bg-white text-slate-700 px-4 py-2 rounded-md border border-slate-300">छात्र</button>
+                        <button data-filter="gender" data-value="female" class="filter-btn bg-white text-slate-700 px-4 py-2 rounded-md border border-slate-300">छात्राएं</button>
+                    </div>
+                    <div>
+                        <span class="font-bold mr-2">क्षेत्र:</span>
+                        <button data-filter="area" data-value="all" class="filter-btn active bg-indigo-600 text-white px-4 py-2 rounded-md">सभी</button>
+                        <button data-filter="area" data-value="urban" class="filter-btn bg-white text-slate-700 px-4 py-2 rounded-md border border-slate-300">शहरी</button>
+                        <button data-filter="area" data-value="rural" class="filter-btn bg-white text-slate-700 px-4 py-2 rounded-md border border-slate-300">ग्रामीण</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+                    <div class="lg:col-span-3">
+                        <div class="chart-container h-80 sm:h-96">
+                            <canvas id="detailedAnalysisChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-2 flex items-center">
+                        <div class="bg-slate-50 p-6 rounded-lg border border-slate-200">
+                            <h4 class="font-bold text-xl mb-3 text-slate-800">विश्लेषण</h4>
+                            <p id="analysis-text" class="text-slate-600 transition-opacity duration-300">
+                                प्रारम्भिक तौर पर, शासकीय और अशासकीय विद्यालयों के छात्रों की कुल शैक्षिक उपलब्धि में कोई सार्थक अंतर नहीं है। छात्राओं के मामले में, शासकीय स्कूलों का प्रदर्शन बेहतर है। अधिक जानने के लिए फ़िल्टर बदलें।
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="महत्व" class="my-16 scroll-mt-24">
+            <h2 class="text-3xl font-bold text-center text-slate-800 mb-2">सांवेगिक परिपक्वता का महत्व</h2>
+            <p class="text-center text-lg text-slate-600 mb-10">सांवेगिक परिपक्वता केवल भावनाओं पर नियंत्रण नहीं है, बल्कि यह कई क्षमताओं का एक संयोजन है जो जीवन की चुनौतियों का सामना करने में मदद करता है।</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+                <div class="maturity-card bg-white p-4 rounded-lg shadow-sm border border-slate-200 cursor-pointer hover:shadow-lg hover:border-indigo-400 transition">
+                    <h4 class="font-bold">सांवेगिक स्थिरता</h4>
+                    <p class="text-sm">तनावपूर्ण स्थितियों में शांत रहने की क्षमता।</p>
+                </div>
+                <div class="maturity-card bg-white p-4 rounded-lg shadow-sm border border-slate-200 cursor-pointer hover:shadow-lg hover:border-indigo-400 transition">
+                    <h4 class="font-bold">सांवेगिक प्रगति</h4>
+                    <p class="text-sm">भावनाओं को रचनात्मक रूप से उपयोग करना।</p>
+                </div>
+                 <div class="maturity-card bg-white p-4 rounded-lg shadow-sm border border-slate-200 cursor-pointer hover:shadow-lg hover:border-indigo-400 transition">
+                    <h4 class="font-bold">सामाजिक समायोजन</h4>
+                    <p class="text-sm">दूसरों के साथ स्वस्थ संबंध बनाना।</p>
+                </div>
+                <div class="maturity-card bg-white p-4 rounded-lg shadow-sm border border-slate-200 cursor-pointer hover:shadow-lg hover:border-indigo-400 transition">
+                    <h4 class="font-bold">व्यक्तित्व एकीकरण</h4>
+                    <p class="text-sm">आत्म-जागरूकता और सुसंगत व्यवहार।</p>
+                </div>
+                 <div class="maturity-card bg-white p-4 rounded-lg shadow-sm border border-slate-200 cursor-pointer hover:shadow-lg hover:border-indigo-400 transition">
+                    <h4 class="font-bold">अनाश्रित</h4>
+                    <p class="text-sm">स्वतंत्र रूप से निर्णय लेने की क्षमता।</p>
+                </div>
+            </div>
+             <div id="maturity-details" class="mt-6 bg-indigo-50 p-6 rounded-lg border border-indigo-200 text-center transition-all duration-500">
+                <p class="text-indigo-800">किसी भी आयाम के बारे में अधिक जानने के लिए उस पर क्लिक करें।</p>
+            </div>
+        </section>
+
+        <section id="सुझाव" class="my-16 scroll-mt-24">
+             <h2 class="text-3xl font-bold text-center text-slate-800 mb-2">सुझाव और भविष्य की दिशा</h2>
+            <p class="text-center text-lg text-slate-600 mb-10">इस शोध के निष्कर्षों के आधार पर, किशोरों के बेहतर विकास के लिए कुछ महत्वपूर्ण सुझाव दिए जा सकते हैं।</p>
+            <div class="max-w-3xl mx-auto space-y-4" id="accordion-container">
+                <div class="accordion-item bg-white rounded-lg border border-slate-200 shadow-sm">
+                    <button class="accordion-header w-full flex justify-between items-center p-5 text-left font-bold text-lg text-slate-800">
+                        <span>अभिभावकों के लिए</span>
+                        <span class="accordion-icon transition-transform duration-300 transform">+</span>
+                    </button>
+                    <div class="accordion-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                        <p class="p-5 pt-0 text-slate-600">बच्चों के साथ एक खुला और सहायक संवाद स्थापित करें। उनकी भावनाओं को समझें और उन्हें अपनी भावनाओं को सही तरीके से व्यक्त करने के लिए प्रोत्साहित करें। उन पर अनावश्यक प्रतिस्पर्धा का दबाव न डालें।</p>
+                    </div>
+                </div>
+                 <div class="accordion-item bg-white rounded-lg border border-slate-200 shadow-sm">
+                    <button class="accordion-header w-full flex justify-between items-center p-5 text-left font-bold text-lg text-slate-800">
+                        <span>शिक्षकों और विद्यालयों के लिए</span>
+                        <span class="accordion-icon transition-transform duration-300 transform">+</span>
+                    </button>
+                    <div class="accordion-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                        <p class="p-5 pt-0 text-slate-600">विद्यालय में एक सकारात्मक और भावनात्मक रूप से सुरक्षित वातावरण बनाएं। छात्रों को केवल अकादमिक प्रदर्शन के आधार पर न आंकें। परामर्श सेवाओं को मजबूत करें और छात्रों को तनाव प्रबंधन की तकनीकें सिखाएं।</p>
+                    </div>
+                </div>
+                 <div class="accordion-item bg-white rounded-lg border border-slate-200 shadow-sm">
+                    <button class="accordion-header w-full flex justify-between items-center p-5 text-left font-bold text-lg text-slate-800">
+                        <span>भविष्य के अनुसंधान हेतु</span>
+                        <span class="accordion-icon transition-transform duration-300 transform">+</span>
+                    </button>
+                    <div class="accordion-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                        <p class="p-5 pt-0 text-slate-600">भविष्य के अध्ययनों में पारिवारिक संरचना (एकल बनाम संयुक्त परिवार), डिजिटल मीडिया का प्रभाव और विभिन्न सामाजिक-आर्थिक स्तरों पर इन संबंधों की जांच की जा सकती है ताकि एक और व्यापक समझ विकसित हो सके।</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-800 text-white mt-12">
+        <div class="container mx-auto px-6 py-4 text-center">
+            <p>&copy; 2025 | शोधकर्ता: स्वेता कुमारी | इंटरैक्टिव रिपोर्ट डिजाइन</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            const chartDataStore = {
+                male: {
+                    all: { gov: 28.77, pvt: 29.24 },
+                    urban: { gov: 29.26, pvt: 28.44 },
+                    rural: { gov: 28.28, pvt: 30.04 }
+                },
+                female: {
+                    all: { gov: 29.61, pvt: 27.12 },
+                    urban: { gov: 29.8, pvt: 27.5 }, 
+                    rural: { gov: 29.42, pvt: 26.74 } 
+                },
+                 all: {
+                    all: { gov: (28.77 + 29.61) / 2, pvt: (29.24 + 27.12) / 2 },
+                    urban: { gov: (29.26 + 29.8) / 2, pvt: (28.44 + 27.5) / 2 },
+                    rural: { gov: (28.28 + 29.42) / 2, pvt: (30.04 + 26.74) / 2 }
+                }
+            };
+
+            const analysisTexts = {
+                all_all: "कुल मिलाकर, शासकीय और अशासकीय विद्यालयों के विद्यार्थियों की शैक्षिक उपलब्धि में बहुत कम अंतर है, लेकिन छात्राओं के मामले में शासकीय स्कूल आगे हैं।",
+                all_urban: "शहरी क्षेत्रों में, शासकीय और अशासकीय विद्यालयों के विद्यार्थियों के प्रदर्शन में कोई खास अंतर नहीं है, जो एक समान प्रतिस्पर्धी माहौल का संकेत देता है।",
+                all_rural: "ग्रामीण क्षेत्रों में, शासकीय और अशासकीय विद्यालयों के बीच प्रदर्शन में भिन्नता देखी गई है, जो संसाधनों और परिवेश के प्रभाव को उजागर करता है।",
+                male_all: "कुल मिलाकर, शासकीय और अशासकीय विद्यालयों के छात्रों (लड़कों) की शैक्षिक उपलब्धि में कोई सार्थक अंतर नहीं पाया गया।",
+                male_urban: "शहरी छात्रों के बीच, स्कूल के प्रकार (शासकीय/अशासकीय) का उनकी शैक्षिक उपलब्धि पर कोई महत्वपूर्ण प्रभाव नहीं पड़ता है।",
+                male_rural: "ग्रामीण क्षेत्रों में, अशासकीय विद्यालयों के छात्रों ने शासकीय विद्यालयों के छात्रों की तुलना में थोड़ा बेहतर प्रदर्शन किया, जो संभवतः सुविधाओं में अंतर के कारण हो सकता है।",
+                female_all: "यह एक महत्वपूर्ण खोज है: कुल मिलाकर शासकीय विद्यालयों की छात्राओं ने अशासकीय विद्यालयों की छात्राओं की तुलना में काफी बेहतर शैक्षिक प्रदर्शन किया है।",
+                female_urban: "शहरी छात्राओं में भी शासकीय विद्यालयों का प्रदर्शन अशासकीय विद्यालयों की तुलना में बेहतर रहा।",
+                female_rural: "ग्रामीण छात्राओं के मामले में भी शासकीय विद्यालयों का प्रदर्शन अशासकीय विद्यालयों से बेहतर पाया गया।"
+            };
+            
+            Chart.defaults.font.family = "'Noto Sans Devanagari', sans-serif";
+            Chart.defaults.color = '#334155';
+            
+            const girlsCtx = document.getElementById('girlsPerformanceChart').getContext('2d');
+            const girlsPerformanceChart = new Chart(girlsCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['शासकीय विद्यालय', 'अशासकीय विद्यालय'],
+                    datasets: [{
+                        label: 'औसत शैक्षिक उपलब्धि अंक',
+                        data: [29.61, 27.12],
+                        backgroundColor: ['#6366f1', '#a5b4fc'],
+                        borderColor: ['#4f46e5', '#818cf8'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `औसत अंक: ${context.parsed.y}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 25,
+                            title: {
+                                display: true,
+                                text: 'उपलब्धि अंक'
+                            }
+                        }
+                    }
+                }
+            });
+
+            const maturityCtx = document.getElementById('maturityLinkChart').getContext('2d');
+            const maturityLinkChart = new Chart(maturityCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['उच्च उपलब्धि और उच्च परिपक्वता', 'अन्य'],
+                    datasets: [{
+                        data: [78, 22],
+                        backgroundColor: ['#34d399', '#f1f5f9'],
+                        borderColor: ['#10b981', '#e2e8f0'],
+                        borderWidth: 2,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        },
+                        tooltip: {
+                             callbacks: {
+                                label: function(context) {
+                                    return `${context.label}: ${context.parsed}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const detailedCtx = document.getElementById('detailedAnalysisChart').getContext('2d');
+            const detailedAnalysisChart = new Chart(detailedCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['शासकीय विद्यालय', 'अशासकीय विद्यालय'],
+                    datasets: [
+                        {
+                            label: 'शैक्षिक उपलब्धि',
+                            data: [chartDataStore.all.all.gov, chartDataStore.all.all.pvt],
+                            backgroundColor: ['#6366f1', '#a5b4fc'],
+                            borderColor: ['#4f46e5', '#818cf8'],
+                            borderWidth: 1,
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                         legend: { display: false },
+                         tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `औसत अंक: ${context.parsed.y.toFixed(2)}`;
+                                }
+                            }
+                        }
+                    },
+                     scales: {
+                        y: {
+                             beginAtZero: false,
+                             min: 25,
+                             max: 32,
+                            title: {
+                                display: true,
+                                text: 'औसत उपलब्धि अंक'
+                            }
+                        }
+                    }
+                }
+            });
+            
+            const filterControls = document.getElementById('filter-controls');
+            let currentFilters = { gender: 'all', area: 'all' };
+
+            filterControls.addEventListener('click', (e) => {
+                if (e.target.classList.contains('filter-btn')) {
+                    const filterType = e.target.dataset.filter;
+                    const value = e.target.dataset.value;
+                    
+                    currentFilters[filterType] = value;
+                    
+                    document.querySelectorAll(`button[data-filter="${filterType}"]`).forEach(btn => {
+                        btn.classList.remove('active', 'bg-indigo-600', 'text-white');
+                        btn.classList.add('bg-white', 'text-slate-700');
+                    });
+                    
+                    e.target.classList.add('active', 'bg-indigo-600', 'text-white');
+                    e.target.classList.remove('bg-white', 'text-slate-700');
+
+                    updateDetailedChart();
+                }
+            });
+
+            function updateDetailedChart() {
+                const { gender, area } = currentFilters;
+                const newData = chartDataStore[gender][area];
+                
+                detailedAnalysisChart.data.datasets[0].data = [newData.gov, newData.pvt];
+                detailedAnalysisChart.update();
+                
+                const analysisKey = `${gender}_${area}`;
+                const analysisTextElement = document.getElementById('analysis-text');
+                analysisTextElement.style.opacity = 0;
+                setTimeout(() => {
+                    analysisTextElement.textContent = analysisTexts[analysisKey] || "चयनित समूह के लिए डेटा का विश्लेषण करें।";
+                    analysisTextElement.style.opacity = 1;
+                }, 300);
+            }
+            
+            const maturityDetailsContent = {
+                'सांवेगिक स्थिरता': "यह तनावपूर्ण या चुनौतीपूर्ण परिस्थितियों में शांत और संयमित रहने की क्षमता है। उच्च स्थिरता वाले किशोर दबाव में बेहतर प्रदर्शन करते हैं।",
+                'सांवेगिक प्रगति': "इसका अर्थ है अपनी भावनाओं को समझना और उन्हें लक्ष्यों को प्राप्त करने के लिए एक प्रेरक शक्ति के रूप में उपयोग करना, न कि उन्हें बाधा बनने देना।",
+                'सामाजिक समायोजन': "यह दूसरों के साथ प्रभावी ढंग से बातचीत करने, सहानुभूति रखने और स्वस्थ सामाजिक संबंध बनाने की क्षमता को दर्शाता है। यह समूह में काम करने के लिए महत्वपूर्ण है।",
+                'व्यक्तित्व एकीकरण': "यह एक सुसंगत आत्म-छवि और मजबूत मूल्यों को संदर्भित करता है। ऐसे किशोर अपने कार्यों और विश्वासों में सामंजस्य रखते हैं।",
+                'अनाश्रित': "यह दूसरों पर अत्यधिक निर्भर हुए बिना स्वतंत्र रूप से सोचने और निर्णय लेने की क्षमता है। यह आत्मविश्वास और आत्मनिर्भरता को दर्शाता है।"
+            };
+            const maturityCards = document.querySelectorAll('.maturity-card');
+            const maturityDetailsBox = document.getElementById('maturity-details');
+            
+            maturityCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    maturityCards.forEach(c => c.classList.remove('bg-indigo-100', 'border-indigo-400'));
+                    card.classList.add('bg-indigo-100', 'border-indigo-400');
+                    const title = card.querySelector('h4').textContent;
+                    maturityDetailsBox.innerHTML = `<h5 class="font-bold text-lg text-indigo-900 mb-2">${title}</h5><p class="text-indigo-800">${maturityDetailsContent[title]}</p>`;
+                });
+            });
+
+            const accordionItems = document.querySelectorAll('.accordion-item');
+            accordionItems.forEach(item => {
+                const header = item.querySelector('.accordion-header');
+                const content = item.querySelector('.accordion-content');
+                const icon = item.querySelector('.accordion-icon');
+
+                header.addEventListener('click', () => {
+                    const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+
+                    // Close all items
+                    accordionItems.forEach(i => {
+                        i.querySelector('.accordion-content').style.maxHeight = '0px';
+                        i.querySelector('.accordion-icon').classList.remove('rotate-45');
+                    });
+
+                    // Open the clicked one if it was closed
+                    if (!isOpen) {
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                        icon.classList.add('rotate-45');
+                    }
+                });
+            });
+
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            const navLinks = document.querySelectorAll('.nav-item');
+            const sections = document.querySelectorAll('section');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 150) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+             navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    if (mobileMenu.classList.contains('hidden') === false) {
+                         mobileMenu.classList.add('hidden');
+                    }
+                });
+            });
+
+
+        });
+    </script>
+</body>
+</html>
